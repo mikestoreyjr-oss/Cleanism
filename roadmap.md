@@ -1,0 +1,60 @@
+# Cleanism roadmap
+- [x] Send the smug leaf sticker as Hygema's own message after a user "no", instead of under the user's bubble; signed-in phone chat showed the sticker inside Hygema's message, and 2 new sticker tests plus the 108-test suite passed.
+- [x] Allow signup without email prompts; real signup reached onboarding, saved a task visible on Home, and required explicit inbox proof only on Plus selection. Optional verification does not mistake auto-confirmation for inbox proof; test-account deletion worked, 51 tests passed, and build passed. Two-factor setup is not currently present and was not added; email-link delivery remains unverified.
+- [x] Build six-screen new-member intro with database completion/backfill, Profile replay, name/language personalization, first-task action and five registered analytics events. New test member completed intro, saved a task visible on Home, reloaded without intro, restarted after abandonment, and replayed/skipped; 393/695/1280px layouts and reduced-motion checked; 22 tests passed. Actual signup email/OAuth roundtrips, collector delivery and physical-phone 60fps/haptics remain unverified; no new auth providers enabled.
+- [x] Replace habit-building onboarding with one name/language screen; retain existing email/password signup and email confirmation, auto-detect timezone, and match animated intro icons to the background. Test member saved/restored name and language after reload, entered Home without habit questions; phone/desktop checks and 8 tests passed. Language preference is saved; full app translation is outside this change.
+- [x] Animate the three homepage icons with staggered entrances, gentle drift and pastel surfaces; verified at 393/695/1280px with no horizontal drift, overflow or runtime errors, reduced motion disabled animation, and signup navigation passed. Physical-phone smoothness remains unverified.
+- [x] Replace Hygema message counting with private cost-based credits, atomic reservations/settlement, rolling/30-day limits and abuse protection; actual token settlement verified.
+- [x] Add restricted usage inspection, tuning guide and 37 passing rule/database tests; test member sent real Free/Plus requests and approved a task read back in Calendar. Non-admin inspection rejected. Optional warnings are disabled; real hosted IP enforcement and crash reconciliation remain operational checks documented in the guide.
+- [x] Audit Hygema across 7 phone/desktop sizes; fix collapsed history, short-screen control overlap, wrapping, focus styling and excessive historical avatar motion. Signed-in history, light/dark screenshots, scroll reachability, reduced motion and 7 tests pass. New live reply not repeated: account monthly allowance exhausted.
+- [x] Make Hygema chat immersive with a top-right animated mascot, reply-synced mouth movement, persistent draft-filling suggestions and send-button motion; real signed-in text reply, phone/desktop layouts, light/dark themes, reduced motion and 6 existing chat tests verified.
+- [x] Fix Calendar month/day synchronization, invalid dates and visible-day data; month navigation, Back, Today and phone/desktop layouts verified; regression tests pass.
+- [x] Remove Meals from Lifestyle while preserving saved meal data; phone UI verified.
+- [x] Replace Planner presentation with a monthly Calendar for tasks, reminders and appointments; retain routines/habits and existing URLs; appointment saved and restored after reload.
+- [x] Add a dotted Pomodoro focus clock beside the top-bar plus; start/pause/reset and break modes verified on phone, desktop appearance checked, timer rules tested.
+- [x] Restyle Hygema chat with existing fonts/colours, theme-aware leaf icons, text replies and draft-only dictation; signed-in chat/reload and simulated dictation verified. Real microphone transcription remains browser/device dependent.
+- [x] Add home-screen support and opt-in morning/evening/mid-week push reminders respecting quiet hours; managed schedule runs every five minutes.
+- [ ] Verify installed-phone push registration and delivery — blocked: headless browser cannot finish push subscription; requires published app and a real phone.
+- [x] Add 3 free Cleanbot text messages per month; retain Plus pricing, credits and approval rules. Rule tests pass; real signed-in Plus text reply verified.
+- [x] Add lightweight shared button feedback, selection animations and reflection-panel reveal; signed-in phone/desktop picker and task-sheet interactions, reduced motion, no horizontal overflow, and 29 app-rule tests verified.
+- [x] Move Cleanbot into mobile/desktop navigation and remove the top-bar button; phone and desktop checked.
+- [x] Replace the chat list with one saved voice-first conversation, keeping existing history and text fallback.
+- [x] Show proposed tasks, task edits/completion, new goals and grocery additions for approval; real approved task and goal creation read back in Planner/Goals; temporary test content removed.
+- [x] Superseded by removal of spoken replies/live voice: Verify spoken app-change requests end-to-end — blocked: sandbox has no microphone and ElevenLabs Voice Generation permission still blocks speech; approval flow verified through text fallback.
+- [x] Replace all Cleanbot icons with the uploaded pink bubble and enable automatic spoken text replies; preference tests pass and the signed-in preview shows automatic replies enabled. Real voice preview returns HTTP 424 because ElevenLabs still lacks Voice Generation permission.
+- [x] Diagnose Cleanbot voice 502 and surface missing ElevenLabs permissions with regression coverage; playback remains blocked by the connected key's Voice Generation permission.
+- [x] Treat provider permission rejection as a failed dependency, not a server crash; verify the actual Preview voice control keeps the chat visible.
+- [x] Require provider confirmation for new accounts; preserve existing confirmed accounts; protect data and server endpoints; test unverified login, cooldown persistence, and mobile/desktop layouts.
+- [ ] Verify real signup email delivery, valid/expired/reused links, and password recovery end-to-end — blocked: requires a monitored inbox and email-link testing; no credentials requested.
+- [x] Prepare six branded authentication emails, including the requested verification email and automatic plain-text fallback.
+- [ ] Activate custom-domain auth emails — blocked: cleanism.app DNS verification and publishing the new email routes.
+- [x] Verify and secure email verification storage and purchase checks.
+- [x] Offer Stripe plans at $9.99/month and $80/year with a yearly deal badge.
+- [x] Use ElevenLabs for spoken Cleanbot replies, including live conversations.
+- [x] Superseded by removal of spoken replies/live voice: Enable ElevenLabs voice creation — blocked: provider still reports missing voice_generation permission after reconnect; key must permit Voice Generation, voice creation and Text to Speech.
+- [x] Confirm immediate Plus access, first-time 7-day trial, cancellation at period end, and immediate prorated plan switches; retain embedded checkout.
+- [x] Integrate real-time Cleanbot voice with shared history, existing intelligence, interruption, mute, and audio controls.
+- [x] Verify automated history/lifecycle/access checks and signed-in Free restriction on desktop/phone; unauthorized live upgrade returns sign-in error.
+- [x] Superseded by removal of spoken replies/live voice: Verify audible exchanges, Japanese-influenced voice, interruption, saved history and original text replies end-to-end — blocked: requesting account is Free; requires Plus access and real microphone/audio testing in preview and after publish.
+- [x] Stripe test catalog contains $9.99 monthly and $80 yearly Plus plans.
+- [ ] Activate real payments — blocked: owner must finish Stripe go-live in Payments.
+- [x] Foundation: design system, navigation, auth, schema + RLS
+- [x] Core planning: home, daily/weekly planner, routines, tasks, habits, completion
+- [x] Goals & lifestyle: goals + steps → planner, workouts, meals, groceries
+- [x] Engagement: reflection, insights, templates, in-app reminders, preferences
+- [x] Payment provider chosen (Stripe) and Plus monthly/yearly products created
+- [x] Checkout + subscription handling for Plus (trial, cancel at period end, prorated switch)
+- [ ] Confirm a full test-mode purchase — blocked: signed-in account must verify its email first; verified purchase gate checked on phone and desktop.
+- [x] Implement background push via Firebase Messaging with opt-in per-device registration and manifest-only home-screen support; real-phone delivery still needs verification above.
+- [x] Animate the intro screen to feel more vibrant
+- [x] Shift UI/UX closer to claude.ai (warm, editorial, calm)
+- [x] Meals ↔ Groceries sync: pick grocery items as ingredients when planning meals
+- [x] Mobile polish: slide-up sheets, bigger touch targets, safe-area spacing
+- [x] Motion: page/tab transitions, sliding tab switcher, greeting reveal, checkmark burst, filling progress
+- [x] Smoothness pass: instant page switches, no reload on refocus, cache cleared on sign-out, fast time zone picker
+- [x] Design v2: cream + charcoal + pastel cards, floating charcoal nav with central plus (task/routine/goal)
+- [x] Cleanbot (Plus-only AI assistant): multiple saved chats, 100/300 monthly messages, plans added only after approval, top bar on every page
+- [x] Use uploaded leaf-check logo (without text) as the app logo + favicon
+- [x] Satisfying check-off: fill + drawn tick + confetti, soft chime and haptic tap (toggles in Profile)
+- [x] Forgiving streaks: weekly streak (3 active days), earned streak freezes, habits show "3 of 4 this week"
+- [x] Weekly recap: last week + this week, best day crowned, celebration-first copy
